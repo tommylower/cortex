@@ -13,7 +13,8 @@ Studio's `inventory.md` is the index of record. This table is a quick router and
 | Layout structure, grouping, alignment, safe areas, or RTL | `better-layout` |
 | Typography, fonts, hierarchy, wrapping, or truncation | `better-typography` |
 | UX writing, labels, errors, settings, or empty states | `better-writing` |
-| Surface, icon, micro-interaction, or motion polish | `better-ui` |
+| Surface, icon, border, shadow, or radius polish | `better-ui` |
+| Whether something should animate, and its duration, easing, enter, exit, or drag | `better-motion` |
 | Responsive build or mobile fix | `responsive-craft` |
 | Loading, pending, empty, skeleton, progress state | `loading-states` |
 | Reference-site pattern inspiration | `reference-patterns` |

@@ -57,16 +57,16 @@ _Generated from public skill frontmatter. Run `node scripts/update-readme-menu.j
 ### design
 
 #### foundations
-- [`better-accessibility`](design/foundations/better-accessibility/SKILL.md) — Accessibility engineering for product interfaces.
+- [`better-accessibility`](design/foundations/better-accessibility/SKILL.md) — Accessibility engineering for product interfaces, checked against WCAG 2.2.
 - [`better-layout`](design/foundations/better-layout/SKILL.md) — Layout structure for web interfaces.
-- [`better-typography`](design/foundations/better-typography/SKILL.md) — Web typography from font choice through rendered text behavior.
+- [`better-typography`](design/foundations/better-typography/SKILL.md) — Typography for product interfaces.
 - [`loading-states`](design/foundations/loading-states/SKILL.md) — Design and implement loading states, skeletons, spinners, progress indicators, and dot-matrix micro-loaders.
 - [`reference-patterns`](design/foundations/reference-patterns/SKILL.md) — Curated design patterns from high-quality reference sites (Linear, Vercel, Lovable, and others): hero layouts, feature sections, navigation styles, motion timing, card treatments,…
 - [`responsive-craft`](design/foundations/responsive-craft/SKILL.md) — Implement responsive design for websites and web apps — from standard mobile-first layouts to complex patterns (sticky elements, scroll coordination, data tables, dashboards).…
 - [`ui-principles`](design/foundations/ui-principles/SKILL.md) — Core principles for building high-quality UI: spacing scale, typography hierarchy, layout rules, max content widths, grid systems, card consistency, proximity grouping, and…
 
 #### color
-- [`better-colors`](design/color/better-colors/SKILL.md) — Helps you build and check a color system for your project, covering palettes, semantic tokens, format conversion, contrast, and Flexoki as a ready-made palette.
+- [`better-colors`](design/color/better-colors/SKILL.md) — Builds and checks color systems by generating palettes, naming semantic tokens, converting between formats and measuring contrast, with Flexoki as a ready-made palette.
 - [`cmyk-proof`](design/color/cmyk-proof/SKILL.md) — ICC-accurate CMYK proofing for print work designed in screen-native canvas tools (Paper, Figma, or any hex-only design surface). Converts brand hexes to press recipes plus…
 - [`gradients`](design/color/gradients/SKILL.md) — Patterns and principles for building high-quality CSS gradients: choosing the right color space (sRGB vs oklab vs oklch), linear / radial / conic gradient syntax, layering,…
 - [`oklch-skill`](design/color/oklch-skill/SKILL.md) — OKLCH color systems and semantic color usage.
@@ -82,12 +82,13 @@ _Generated from public skill frontmatter. Run `node scripts/update-readme-menu.j
 - [`review-animations`](design/emil/review-animations/SKILL.md) — Reviews animation and motion code in a diff or focused surface against a high craft bar derived from Emil Kowalski's design engineering philosophy. Default to flagging; approval…
 
 #### motion
+- [`better-motion`](design/motion/better-motion/SKILL.md) — Decides what should animate and builds it, with exact values for duration, easing, scale and distance and recipes for enters, exits, icon swaps, shared layout animation and drag.
 - [`framer-motion`](design/motion/framer-motion/SKILL.md) — Production-ready Framer Motion patterns for React/Next.js: scroll-triggered fade-ups, staggered children for grids and lists, hover and tap micro-interactions, page transitions,…
 - [`interface-sound`](design/motion/interface-sound/SKILL.md) — Design and implement tasteful interface sound for web apps using @web-kits/audio or Web Audio.
 - [`view-transitions`](design/motion/view-transitions/SKILL.md) — Implement native React and browser View Transitions for page transitions, route changes, shared element transitions, list reorder animations, Suspense reveals, and directional…
 
 #### craft
-- [`better-interface`](design/craft/better-interface/SKILL.md) — Combines all of the `better-*` skills into a single review across accessibility, layout, writing, typography, color and UI polish.
+- [`better-interface`](design/craft/better-interface/SKILL.md) — Reviews a screen, flow or whole interface across accessibility, layout, writing, typography, color, UI polish and motion, and returns one ranked report.
 - [`better-ui`](design/craft/better-ui/SKILL.md) — UI-polish principles for product interfaces.
 - [`better-writing`](design/craft/better-writing/SKILL.md) — UX writing for product interfaces.
 - [`css-interaction-tips`](design/craft/css-interaction-tips/SKILL.md) — Quick-reference recipes for common CSS interaction and animation problems: button press feedback, smooth element entrances, hover flicker fixes, popover transform-origin,…
@@ -96,7 +97,7 @@ _Generated from public skill frontmatter. Run `node scripts/update-readme-menu.j
 #### review
 - [`agentation-self-driving`](design/review/agentation-self-driving/SKILL.md) — Agentation self-driving design review.
 - [`explain-interface`](design/review/explain-interface/SKILL.md) — Explains how a website, a visual effect or an animation was built, from a live URL or a screenshot.
-- [`interface-review`](design/review/interface-review/SKILL.md) — Reviews a branch, pull request or uncommitted change for the interface problems it introduced or regressed, across accessibility, layout, writing, typography, color and UI.
+- [`interface-review`](design/review/interface-review/SKILL.md) — Reviews a branch, pull request or uncommitted change for the interface problems it introduced or regressed, across accessibility, layout, writing, typography, color, UI and motion.
 - [`preflight`](design/review/preflight/SKILL.md) — Preflight design review before shipping. Use for static UI/a11y checks, visual consistency, AI-slop detection, or a final component/page ship check. Triggers include preflight,…
 - [`studio-audit`](design/review/studio-audit/SKILL.md) — Senior Studio audit for finished UI. Use for a quick or full ship check of a component, page, flow, app, or branch before handoff, commit, or deployment, including requests for…
 - [`wip-senior-audit`](design/review/wip-senior-audit/SKILL.md) — Senior live-site UX audit.
@@ -109,7 +110,7 @@ _Generated from public skill frontmatter. Run `node scripts/update-readme-menu.j
 #### workflows
 - [`asbuilt`](design/workflows/asbuilt/SKILL.md) — Asbuilt design-system extraction and conformance.
 - [`break`](design/workflows/break/SKILL.md) — Renders a component you choose under every scenario that can reach it on a temporary page and stress tests it.
-- [`build-design`](design/workflows/build-design/SKILL.md) — Builds UI from a Figma file or a design image so it matches the design, using your project's existing tokens and components.
+- [`build-design`](design/workflows/build-design/SKILL.md) — Builds UI from a Figma file or a design image so it matches the design, using the project's existing tokens and components.
 - [`spec-map`](design/workflows/spec-map/SKILL.md) — turn a spec into a hand-editable system map in paper
 - [`state-machine`](design/workflows/state-machine/SKILL.md) — Renders every state of a component you choose on a throwaway page, with mock data and a switcher, so you can work on each state.
 - [`studio`](design/workflows/studio/SKILL.md) — The house practice for design and front-end product work. Load before any design, UI, component, canvas (Paper, Figma), or project-scaffolding work, in any project. Holds the…

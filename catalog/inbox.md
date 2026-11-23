@@ -53,12 +53,13 @@ an inbox entry is not an endorsement or installation instruction. before promoti
 ### jakubkrehel/skills
 
 - status: `promoted`
-- source: [jakubkrehel/skills](https://github.com/jakubkrehel/skills), reviewed at `a67333399dabbc71d7778962cb9c4fb9b86a00d0`
+- source: [jakubkrehel/skills](https://github.com/jakubkrehel/skills), reviewed at `672ae44ace6aaed65b86cbb1e2fd6fbea0e79578` (2026-11-23; first reviewed at `a673333`).
 - purpose: seven agent skills for whole-interface review, UI polish, typography, color, accessibility, layout, and UX writing. the quoted `/better-colorsi` is a typo; the upstream skill is `better-colors`.
 - likely home: `better-typography`, `better-layout`, and `better-accessibility` are in `design/foundations/`; `better-writing` and `better-ui` are in `design/craft/`; `better-colors` upgraded `design/color/oklch-skill`; `better-interface` improved `design/review/studio-audit` instead of becoming a competing router.
 - license: MIT, copyright 2026 Jakub Krehel.
 - runtime: documentation-only Agent Skills. no scripts, packages, services, or code execution.
 - caution: upstream motion recipes remain supplier values and cannot override Studio defaults. Cortex descriptions were pruned, references moved behind contextual pointers, and each standalone review format yields to `studio-audit` when orchestrated.
+- update 2026-11-23: refreshed every vendored and adapted skill to `672ae44`. upstream moved motion out of `better-ui` into a new `better-motion`, vendored as-is in `design/motion/` and entered at `watch` because its exact values collide with `rules.md` motion numbers. `afk` and `upskill` are not vendored: they are agent workflows, not interface rules. upstream `agents/openai.yaml` files are not vendored.
 - promote when: promoted on 2026-07-29. validate the adapted domain coverage on the next real `studio-audit` and revise only from observed gaps.
 
 ### blader/humanizer

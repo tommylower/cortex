@@ -54,11 +54,12 @@ by Emil Kowalski. `emil/README.md` has the which-one-to-use table.
 - **framer-motion** — animation patterns for React/Next.js (reveals, hover, micro-interactions)
 - **view-transitions** — native React/browser View Transitions for shared elements and route changes
 - **interface-sound** — tasteful UI sound feedback with Web Audio or @web-kits/audio
+- **better-motion** — decides what should animate and gives values and recipes for transitions, enters and exits, icon swaps, shared layout, and drag. by Jakub Krehel
 
 ## craft
 
 - **better-writing** — UX writing for labels, links, errors, settings, onboarding, notifications, and empty states. by Jakub Krehel
-- **better-ui** — surface, icon, micro-interaction, and motion-polish principles. by Jakub Krehel
+- **better-ui** — surface, border, shadow, radius, icon, and optical-alignment polish. motion lives in better-motion. by Jakub Krehel
 - **better-interface** — one cross-discipline review combining every better-* skill. by Jakub Krehel
 - **interface-craft** — Josh Puckett's toolkit for storyboard animation, dial-driven tuning, and design critique
 - **css-interaction-tips** — quick reference for hover, transitions, button states, tooltips, tap targets
@@ -66,7 +67,7 @@ by Emil Kowalski. `emil/README.md` has the which-one-to-use table.
 ## review
 
 - **studio-audit** — umbrella final design QA when a UI feels done. covers accessibility, layout, writing, typography, color, UI craft, responsive behavior, and live flow under Studio law
-- **interface-review** — review a branch, PR, or uncommitted change for interface regressions across a11y, layout, writing, type, color, UI. runs only when named. by Jakub Krehel
+- **interface-review** — review a branch, PR, or uncommitted change for interface regressions across a11y, layout, writing, type, color, UI, and motion. runs only when named. by Jakub Krehel
 - **explain-interface** — explain how a site, effect, or animation was built from a URL or screenshot. runs only when named. by Jakub Krehel
 - **preflight** — final design audit before shipping. accessibility, visual consistency, AI pattern detection
 - **wip-senior-audit** — boot the real running site, screenshot pages and core flows (desktop + mobile), and produce a senior-lead UX audit graded on understand / trust / convert. live counterpart to preflight's static pass. writes docs/design-audit/

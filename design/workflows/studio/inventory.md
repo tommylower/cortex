@@ -46,7 +46,7 @@ verdicts:
 ### craft and writing
 
 - `better-writing`: supplier. product voice, labels, errors, and empty states.
-- `better-ui`: watch. surface and icon craft plus motion recipes.
+- `better-ui`: watch. surface and icon craft. its motion recipes moved to `better-motion`.
 
 ### motion
 
@@ -58,6 +58,7 @@ they are examples; tuned numbers land in `rules.md`.
 - `review-animations`: supplier. strict motion review of one diff or surface.
 - `find-animation-opportunities`: supplier. where motion belongs, and where it doesn't. read-only.
 - `animate`: supplier. builds a new animation decision by decision.
+- `better-motion`: watch. whether to animate, with exact values for press, enters, exits, icon swaps, shared layout, and drag. its numbers yield to `rules.md`.
 - `interface-craft`: supplier. storyboard notation, critique, and tuning patterns.
 - `css-interaction-tips`: supplier. press feel, popover origins, and hover bugs.
 - `framer-motion`: supplier. code-phase animation patterns (the library is now published as `motion`).
