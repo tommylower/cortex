@@ -8,6 +8,8 @@ allowed-tools: Bash(agent-browser:*)
 
 Autonomously critique a web page by adding design annotations via the Agentation toolbar — in a visible headed browser so the user can watch the agent work in real time, like watching a self-driving car navigate.
 
+Verified against **agentation 3.1.2** and **agentation-mcp 1.3.2** (2026-11-27). The toolbar, its popup, and its markers render inside the open shadow root of an `<agentation-toolbar>` element, so every `eval` below queries through `.shadowRoot`.
+
 ## Launch — Always Headed
 
 Run the browser headed, never headless: the user watches you scan, hover, click, and annotate.
@@ -28,16 +30,16 @@ agent-browser --headed open <url> 2>&1 || { agent-browser close 2>/dev/null; age
 Then verify the Agentation toolbar is present and expand it:
 
 ```bash
-# 1. Check toolbar exists on the page (data-feedback-toolbar is the root marker)
-agent-browser eval "document.querySelector('[data-feedback-toolbar]') ? 'toolbar found' : 'NOT FOUND'"
+# 1. Check toolbar exists on the page (data-feedback-toolbar marks it inside the shadow root)
+agent-browser eval "document.querySelector('agentation-toolbar')?.shadowRoot?.querySelector('[data-feedback-toolbar]') ? 'toolbar found' : 'NOT FOUND'"
 # If "NOT FOUND": Agentation is not installed on this page — stop and tell the user
 
 # 2. Expand ONLY if collapsed (clicking when already expanded collapses it)
-agent-browser eval "document.querySelector('[data-feedback-toolbar][class*=expanded]') ? 'already expanded' : (document.querySelector('[class*=toggleContent]')?.click(), 'expanding')"
+agent-browser eval "((r) => r.querySelector('[class*=toolbarContainer][class*=expanded]') ? 'already expanded' : (r.querySelector('[class*=toggleContent]')?.click(), 'expanding'))(document.querySelector('agentation-toolbar').shadowRoot)"
 
 # 3. Verify: take a snapshot and look for toolbar controls
 agent-browser snapshot -i
-# If expanded: you'll see "Block page interactions" checkbox, color buttons (Purple, Blue, etc.)
+# If expanded: you'll see "Block page interactions" checkbox, color buttons (Indigo, Blue, etc.)
 # If collapsed: you'll only see the small toggle button — retry step 2
 ```
 
@@ -85,7 +87,7 @@ agent-browser click @<addRef>
 If no dialog appears after clicking, the toolbar may have collapsed. Re-expand (only if collapsed) and retry:
 
 ```bash
-agent-browser eval "document.querySelector('[data-feedback-toolbar][class*=expanded]') ? 'ok' : (document.querySelector('[class*=toggleContent]')?.click(), 'expanded')"
+agent-browser eval "((r) => r.querySelector('[class*=toolbarContainer][class*=expanded]') ? 'ok' : (r.querySelector('[class*=toggleContent]')?.click(), 'expanded'))(document.querySelector('agentation-toolbar').shadowRoot)"
 ```
 
 ### Building CSS selectors from snapshots
@@ -122,7 +124,7 @@ Work top-to-bottom through the page. For each annotation:
 After submitting each annotation, confirm the count increased:
 
 ```bash
-agent-browser eval "document.querySelectorAll('[data-annotation-marker]').length"
+agent-browser eval "document.querySelector('agentation-toolbar').shadowRoot.querySelectorAll('[data-annotation-marker]').length"
 # Should return the expected count (1 after first, 2 after second, etc.)
 ```
 
@@ -168,8 +170,8 @@ Agents that read the mounted `cortex/` folder can also load this file directly. 
 ## Troubleshooting
 
 - **"Browser not launched. Call launch first."**: Stale session from a previous run — run `agent-browser close 2>/dev/null` then retry the `--headed open` command
-- **Toolbar not found on page**: Agentation isn't installed — run `/agentation` to set it up first
-- **No dialog after clicking**: Toolbar collapsed — re-expand with the state-aware eval (check `[class*=expanded]` first), retry
+- **Toolbar not found on page**: Agentation isn't installed — run `/agentation` to set it up first. A plain `document.querySelector('[data-feedback-toolbar]')` also misses it, because the toolbar lives in the `<agentation-toolbar>` shadow root
+- **No dialog after clicking**: Toolbar collapsed — re-expand with the state-aware eval (check `[class*=toolbarContainer][class*=expanded]` first), retry
 - **Wrong element targeted**: Click Cancel, scroll to intended element, retry with correct coordinates
 - **Add button stays disabled**: Text wasn't filled — re-snapshot and fill the textbox
 - **Page navigated**: "Block page interactions" is off — enable via toolbar settings
@@ -194,7 +196,7 @@ These will silently break the workflow if you're not aware of them:
 
 ## Two-Session Workflow (Full Self-Driving)
 
-With MCP connected (toolbar shows "MCP Connected"), annotations auto-send to any listening agent. This enables:
+With the toolbar's `endpoint` prop set and the MCP server running (toolbar shows "MCP Connected"), annotations sync to the server, where a listening agent picks them up. Without `endpoint`, annotations stay local. This enables:
 
 - **Session 1** (this skill): Watches the page, adds critique annotations in the visible browser
 - **Session 2**: Runs `agentation_watch_annotations` in a loop, receives annotations, edits code to address each one

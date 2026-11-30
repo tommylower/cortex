@@ -6,9 +6,11 @@ author: Josh Puckett (https://github.com/joshpuckett/dialkit)
 
 # DialKit
 
-DialKit is a development-only floating control panel for React: sliders,
-toggles, color pickers, spring and easing editors, and a timeline, wired to
-live UI values. Verified against **dialkit 2.0.2** (2026-09-22).
+DialKit is a development-only floating control panel for React, Solid,
+Svelte, Vue, and plain JavaScript: sliders, toggles, color pickers, spring and
+easing editors, saved versions, and a timeline, wired to live UI values.
+Verified against **dialkit 2.2.1** (2026-11-27). The setup below is the React
+path.
 
 If `../dev-overlays.md` exists, read the shared dev-overlay rules there first.
 
@@ -20,9 +22,10 @@ Install as dev dependencies, with the repo's own package manager:
 npm install -D dialkit motion     # or: bun add -d dialkit motion
 ```
 
-`motion` is a peer dependency (`>=11.0.0`). Non-React peers (`solid-js`,
-`svelte`, `vue`, `motion-v`) are declared but only matter for those subpath
-entries; npm will not ask for them in a React project.
+Every peer dependency is optional; install what the adapter needs. React and
+Solid need `motion` (`>=11.0.0`), Vue needs `motion` and `motion-v`, and
+Svelte and plain JavaScript need only `dialkit`. React 18+, Solid 1.6+,
+Svelte 5.8+, Vue 3.3+.
 
 ## Setup (Next.js App Router)
 
@@ -66,9 +69,10 @@ never downloads it.
 
 ### `DialRoot` props
 
-`position` (`top-right` | `top-left` | `bottom-right` | `bottom-left`),
-`defaultOpen`, `mode` (`popover` | `inline`), `theme` (`light` | `dark` |
-`system`), `productionEnabled` (default false), `onOpenChange`.
+`position` (`top-right` default | `top-left` | `bottom-right` | `bottom-left`),
+`defaultOpen` (default true), `mode` (`popover` default | `inline`), `theme`
+(`system` default | `light` | `dark`), `versions` (`thumbnails` default |
+`menu`), `productionEnabled` (default false), `onOpenChange`.
 
 ## Usage
 
@@ -85,32 +89,36 @@ const params = useDialKit("Card", {
 });
 ```
 
-`useDialKit(name, config, options?)` returns the resolved values.
-`useDialKitController(name, config, options?)` returns a controller when you
-need to write values back. `useDialTimeline` + `<DialTimeline />` (export
-`dialkit/timeline`) drive a scrubbable timeline; `DialStore` (`dialkit/store`)
-is the imperative store. Other frameworks: `createDialKit` from
-`dialkit/solid`, `dialkit/svelte`, or `useDialKit` from `dialkit/vue`. A
-framework-free build lives at `dialkit/vanilla`.
+`useDialKit(name, config, options?)` returns the resolved values. Options:
+`id`, `persist`, `defaultCollapsed`, `onAction`, `shortcuts`.
+`useDialKitController(name, config, options?)` returns a controller
+(`setValue`, `setValues`, `resetValues`, `setOpen`) when you need to write
+values back. `useDialTimeline` + `<DialTimeline />` (both exported from
+`dialkit`) drive a scrubbable timeline; `DialStore` (`dialkit` or
+`dialkit/store`) is the imperative store. Other frameworks: `createDialKit`
+and `DialRoot` from `dialkit/solid` or `dialkit/svelte`, `useDialKit` and
+`DialRoot` from `dialkit/vue`, and `createDialKit` + `createDialRoot` from
+`dialkit/vanilla` (styles at `dialkit/vanilla/styles.css`).
 
 ## Config types
 
 - `[default, min, max, step?]` → slider
 - `number` → auto-range slider
 - `boolean` → toggle
-- `"#hex"` → color picker
-- `"text"` → text input
+- `"#hex"` → color picker (also `{ type: "color", ... }`)
+- plain string → text input (also `{ type: "text", ... }`)
 - `{ type: "select", ... }` → dropdown
 - `{ type: "spring", ... }` → spring editor
 - `{ type: "easing", ... }` → easing editor
 - `{ type: "action" }` → button trigger
 - `{ type: "image", ... }` → image picker
-- `{ nested: ... }` → collapsible folder
+- `{ type: "pad" }` → XY pad returning `{ x, y }`
+- nested object → collapsible folder (`_collapsed: true` starts it closed)
 
 Also available as standalone components: `Slider`, `Toggle`, `Folder`,
 `ButtonGroup`, `SpringControl`, `TransitionControl`, `TextControl`,
 `SelectControl`, `ColorControl`, `ImageControl`, `DialPad`, `PresetManager`,
-`ShortcutsMenu`.
+`VersionGallery`, `ShortcutsMenu`.
 
 ## Scoping dials to one component (token-driven codebases)
 

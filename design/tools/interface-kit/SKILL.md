@@ -6,7 +6,7 @@ author: Josh Puckett (https://github.com/joshpuckett/interfacekit)
 
 # Interface Kit
 
-Interface Kit is a development-only visual design overlay for editing React app styles directly in the browser.
+Interface Kit is a development-only visual design overlay for editing React app styles directly in the browser. Verified against **interface-kit 0.1.3** (2026-11-27). Needs React 19+.
 
 Before editing, read the shared dev-overlay rules in `../dev-overlays.md`.
 
@@ -45,5 +45,6 @@ Before editing, read the shared dev-overlay rules in `../dev-overlays.md`.
 ## Notes
 
 - Add as a sibling to children, never as a wrapper.
+- `InterfaceKit` props: `enabled`, `mountTarget`, `onStateChange`. It injects its own stylesheet; no CSS import or Tailwind setup is needed.
 - Works alongside Agentation and DialKit in `DevTools.tsx`.
 - Use for browser-side visual style editing; use `dialkit` for explicit control panels and spring tuning.

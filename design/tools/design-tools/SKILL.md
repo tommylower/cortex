@@ -31,7 +31,7 @@ Use this skill to answer tool-discovery questions. It is an index, not a replace
 
 ## Live Tuning & Feedback
 
-- **DialKit** (`dialkit`) — dev-only floating controls for tuning animation, spacing, color, blur, and shadow values in React.
+- **DialKit** (`dialkit`) — dev-only floating controls for tuning animation, spacing, color, blur, and shadow values in React, Solid, Svelte, Vue, or plain JavaScript.
 - **Leva** ([repository](https://github.com/pmndrs/leva), MIT) — dev-only
   React control-panel library with typed inputs and plugin support. Use when a
   project needs a general-purpose parameter GUI; keep DialKit as Studio's

@@ -2,7 +2,7 @@
 
 **Part of [Interface Craft](SKILL.md) by Josh Puckett**
 
-Generate DialKit configurations for React + Motion projects — live control panels for tuning animation and style values in real time.
+Generate DialKit configurations for React + Motion projects — live control panels for tuning animation and style values in real time. Verified against **dialkit 2.2.1** (2026-11-27). DialKit 2.x also ships Solid, Svelte, Vue, and plain JavaScript adapters; see the `dialkit` tool skill for those.
 
 ---
 
@@ -148,7 +148,17 @@ title: { type: 'text', default: 'Hello', placeholder: 'Enter title...' }
 label: 'Click me'
 ```
 
-### 10. Folder (nested grouping)
+### 10. Easing curve
+```tsx
+ease: { type: 'easing', duration: 0.3, ease: [0.25, 0.1, 0.25, 1] }
+```
+
+### 11. XY pad
+```tsx
+position: { type: 'pad' }  // returns { x, y }
+```
+
+### 12. Folder (nested grouping)
 ```tsx
 shadow: {
   offsetY: [8, 0, 24],

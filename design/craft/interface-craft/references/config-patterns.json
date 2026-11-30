@@ -115,7 +115,7 @@
       "description": "Collapsible group for organizing controls",
       "formats": [
         {
-          "syntax": "{ nested: DialConfig }",
+          "syntax": "key: { ...DialConfig }",
           "example": "shadow: { offsetY: [8, 0, 24], blur: [16, 0, 48] }",
           "description": "Nested object creates folder"
         }
