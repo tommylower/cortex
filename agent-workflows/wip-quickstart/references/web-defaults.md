@@ -74,6 +74,10 @@ src/
   styles/        # global styles and tokens
 ```
 
+Studio's preflight only reads `app/globals.css` at the project root and skips
+its token checks under `src/`. Until it supports `src/`, studio scaffolds keep
+`app/`, `components/` and `lib/` at the root.
+
 ## Search before building
 
 Before writing a utility, helper, abstraction, or integration, check:
