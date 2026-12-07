@@ -41,7 +41,7 @@ an inbox entry is not an endorsement or installation instruction. before promoti
 
 ### @shadcn/lint
 
-- status: `evaluating`
+- status: `promoted` (2026-12-07): the starting config ran clean in two real `cva-utilities` projects at `0.2.5`, with preflight also clean and no conflicting reports. the `*-brand-*` deny check is still open in `doctrine/enforcement.md`.
 - source: [shadcn-ui/lint](https://github.com/shadcn-ui/lint), reviewed at `@shadcn/lint@0.2.1` (2026-10-10)
 - purpose: an agent-first linter for Tailwind v4 design systems, as an ESLint or Oxlint plugin. six rules (`no-restyle`, `no-raw-colors`, `no-arbitrary-values`, `no-inline-styles`, `no-unknown-classes`, `require-static-classes`), each naming the fix from the project's own components, variants, and theme.
 - likely home: studio's `doctrine/enforcement.md`, as the lint gate beside preflight for `cva-utilities` projects. studio's `inventory.md` carries its verdict.

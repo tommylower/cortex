@@ -87,7 +87,7 @@ no config means universal checks only, never a failure. law specific to
 one profile (a single skin layer, one type api, one elevation model) lives
 in the project that declares the profile, in its own docs, not here.
 
-## lint gate — EXPERIMENT
+## lint gate
 
 projects on the `cva-utilities` profile add `@shadcn/lint` (an eslint or
 oxlint plugin for tailwind v4) beside preflight. the two gates split the
@@ -117,8 +117,9 @@ primitive with contracts only when a screen proves the need.
 
 the `--brand-*` primitives sit in `@theme`, so tailwind generates
 utilities for them and `no-raw-colors` passes them as theme colors.
-screens bind color roles (`--color-*`), never primitives; on the trial,
-deny `*-brand-*` outside `components/ui/` and confirm the rule reports it.
+screens bind color roles (`--color-*`), never primitives. the trial did
+not test a `*-brand-*` deny outside `components/ui/`: add one on the next
+`cva-utilities` build and confirm the rule reports it.
 
 wire it as a `lint` script and run it in `prebuild` next to preflight. a
 raw hex inside an arbitrary class (`bg-[#fff]`) is reported by both gates,
