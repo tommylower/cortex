@@ -125,6 +125,10 @@ if [ "$SETUP_CODEX" -eq 1 ]; then
   setup_codex
 fi
 
+# Always keep cross-agent (~/.agents/skills) and Gemini CLI (~/.gemini/skills) in sync.
+CORTEX_TARGET_HOME="$TARGET_HOME" \
+  "$CORTEX_ROOT/scripts/sync-agent-skills.sh"
+
 REPORTING_ARGS=(--home "$TARGET_HOME")
 
 if [ "$SETUP_CLAUDE" -eq 1 ] && [ "$SETUP_CODEX" -eq 1 ]; then
